@@ -14,7 +14,7 @@ on:
       ECR_URL:
         description: "This is the ECR Registry URL"
         required: true
-        default: "747240980649.dkr.ecr.us-east-1.amazonaws.com"
+        default: "503676493911.dkr.ecr.us-east-1.amazonaws.com"
 
       APPLICATION_IMAGE_REPO:
         description: "Elastic Container Registry Name"
@@ -41,7 +41,7 @@ on:
 
 env:
   CD_REPO: muntaha747/FinTech-Ledger-CD-Microservice-Project
-  REGISTRY: ${{ inputs.ECR_URL || '747240980649.dkr.ecr.us-east-1.amazonaws.com' }}
+  REGISTRY: ${{ inputs.ECR_URL || '503676493911.dkr.ecr.us-east-1.amazonaws.com' }}
   ECR_REPO: ${{ inputs.APPLICATION_IMAGE_REPO || 'fintech-ledgerservice' }}
   AWS_REGION: ${{ inputs.AWS_REGION || 'us-east-1' }}
 
@@ -74,11 +74,11 @@ jobs:
             dir . --redact --report-format sarif --report-path reports/gitleaks.sarif
 
       # ---------- Build + test + coverage ----------
-      - name: Setup Java 21
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '17'
           cache: maven
 
       - name: Docker API version for Testcontainers

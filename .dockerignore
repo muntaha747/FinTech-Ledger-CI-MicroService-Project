@@ -1,0 +1,9 @@
+target/
+.git/
+.github/
+.vscode/
+docs/
+notes/
+*.md
+Notes.txt
+startup.sh

@@ -1,0 +1,9 @@
+#!/bin/sh
+
+set -e 
+echo "Setting the configuration file application to start .."
+cat /opt/ledger/application.properties.orig > application.properties
+
+echo "Starting Ledger Microservice Springboot application ..."
+echo "command: java -jar app.jar $@"
+exec java -jar app.jar "$@"
