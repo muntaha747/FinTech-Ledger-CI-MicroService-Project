@@ -5,7 +5,7 @@
          http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Kept the same artifactId and version so the Dockerfile and CI pipeline keep working -->
+    <!-- Jar name: ledger-service-1.0.0.jar (must match the Dockerfile COPY line) -->
     <artifactId>ledger-service</artifactId>
     <packaging>jar</packaging>
     <name>FinTech Ledger Microservice</name>
@@ -20,11 +20,8 @@
 
     <properties>
         <java.version>17</java.version>
-        <testcontainers.version>1.21.4</testcontainers.version>
-        <sonar.dependencyCheck.jsonReportPath>target/dependency-check-report.json</sonar.dependencyCheck.jsonReportPath>
-        <sonar.dependencyCheck.htmlReportPath>target/dependency-check-report.html</sonar.dependencyCheck.htmlReportPath>
         <sonar.organization>muntaha747</sonar.organization>
-        <sonar.projectKey>muntaha747_FinTech-Enterprise-Project-Ledger-Mircoservice</sonar.projectKey>
+        <sonar.projectKey>muntaha747_fintech-ledger-ci-microservice</sonar.projectKey>
     </properties>
 
     <dependencies>
@@ -74,11 +71,13 @@
 
     <build>
         <plugins>
+            <!-- Packs everything into one runnable jar -->
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
 
+            <!-- Compiles with Java 17 -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
@@ -89,31 +88,46 @@
                 </configuration>
             </plugin>
 
+            <!-- OWASP dependency-check: runs as its own pipeline step (mvn dependency-check:check) -->
             <plugin>
                 <groupId>org.owasp</groupId>
                 <artifactId>dependency-check-maven</artifactId>
-                <version>7.1.1</version>
-                <executions>
-                    <execution>
-                        <goals>
-                            <goal>check</goal>
-                        </goals>
-                    </execution>
-                </executions>
+                <version>12.1.0</version>
                 <configuration>
+                    <!-- Reports: HTML/JSON for people, SARIF for SonarCloud -->
                     <formats>
-                        <format>json</format>
-                        <format>html</format>
+                        <format>HTML</format>
+                        <format>JSON</format>
+                        <format>SARIF</format>
                     </formats>
+
+                    <!-- Fail the scan on any HIGH or CRITICAL CVE (CVSS 7+) -->
+                    <failBuildOnCVSS>7</failBuildOnCVSS>
+
+                    <!-- Fail if the scan itself breaks, never pass silently -->
+                    <failOnError>true</failOnError>
+
+                    <!-- Test-only libraries are not in the final jar -->
+                    <skipTestScope>true</skipTestScope>
+
+                    <!-- Known false positives, each with a reason and expiry date -->
+                    <suppressionFiles>
+                        <suppressionFile>dependency-check-suppressions.xml</suppressionFile>
+                    </suppressionFiles>
+
+                    <!-- OSS Index needs its own login; NVD covers Java -->
+                    <ossindexAnalyzerEnabled>false</ossindexAnalyzerEnabled>
                 </configuration>
             </plugin>
 
+            <!-- SonarCloud scanner -->
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
                 <version>4.0.0.4121</version>
             </plugin>
 
+            <!-- JaCoCo: test coverage report for SonarCloud -->
             <plugin>
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
