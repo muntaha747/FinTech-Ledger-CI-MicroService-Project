@@ -221,6 +221,12 @@ jobs:
             reports/trivy-fs.json
 
 
+      - name: "4.4.1 Set up Java 21 for SonarCloud"
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
       # SonarCloud scan
 
       - name: "4.4 SonarCloud scan + quality gate"
