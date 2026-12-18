@@ -92,7 +92,7 @@
             <plugin>
                 <groupId>org.owasp</groupId>
                 <artifactId>dependency-check-maven</artifactId>
-                <version>12.1.0</version>
+                <version>13.1.0</version>
                 <configuration>
                     <!-- Reports: HTML/JSON for people, SARIF for SonarCloud -->
                     <formats>

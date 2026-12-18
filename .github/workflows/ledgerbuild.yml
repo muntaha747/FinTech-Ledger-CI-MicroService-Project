@@ -177,19 +177,25 @@ jobs:
 
         run: |
           mkdir -p reports
+          
+          if [ -z "$NVD_API_KEY" ]; then
+            echo "::error::NVD_API_KEY is missing"
+            exit 1
+          fi
+
 
           # Run dependency scan
           set +e
 
           mvn -B dependency-check:check \
-            -DnvdApiKey="$NVD_API_KEY"
+            -DnvdApiKeyEnvironmentVariable=NVD_API_KEY \
+            -DfailBuildOnCVSS=7 \
+            -Dformats=HTML,JSON,SARIF
 
           SCAN_EXIT_CODE=$?
 
-          # Save available reports even when scan fails
-          cp target/dependency-check-report.* reports/ || true
-
           # Preserve the actual Maven scan result
+          cp target/dependency-check-report.* reports/ 2>/dev/null || true
           exit "$SCAN_EXIT_CODE"
 
 
