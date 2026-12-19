@@ -57,7 +57,7 @@ Build steps: compile -> unit test -> package (.jar) -> Docker image.
 5. Trivy filesystem scan (SCA)
 6. SonarCloud SAST scan + quality gate (main branch only)
 7. Configure AWS credentials, log in to ECR
-8. docker build and docker push  747240980649.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice:<tag>
+8. docker build and docker push  503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice:<tag>
 9. Wait for the ECR image scan, read Critical and High counts
 10. Security gate (currently non-blocking)
 11. main only: trigger the CD repo deploy workflow with the new tag
