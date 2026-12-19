@@ -14,7 +14,7 @@ on:
       ECR_URL:
         description: "ECR registry URL"
         required: true
-        default: "503676493911.dkr.ecr.us-east-1.amazonaws.com/fintech-ledgerservice"
+        default: "503676493911.dkr.ecr.us-east-1.amazonaws.com"
 
       APPLICATION_IMAGE_REPO:
         description: "ECR repository name"
