@@ -48,7 +48,7 @@ jobs:
       s3-reports-bucket: fintech-cicd-reports-bucket
       s3-reports-folder: fintech-ledger-microservice-cicd
     secrets:
-      AWS_ROLE_ARN: ${{ secrets.OIDC_CICD_Ledger_Microservice_IAM_Role_FinTech }}
+      AWS_ROLE_ARN: ${{ secrets.AWS_OIDC_ROLE_ARN }}
 
 ########################################################
 # JOB 3: CD DEPLOY
