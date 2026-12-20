@@ -1,4 +1,4 @@
-name: Ledger CI #####
+name: Ledger CI ########
 
 on:
   push:
