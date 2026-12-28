@@ -56,6 +56,12 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- CHANGE (2026-12-24): Kafka client for MSK. Version managed by Spring Boot parent. -->
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+        </dependency>
+
         <!-- Tests: in-memory H2 database, so tests run without MySQL or Docker -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -150,3 +156,4 @@
         </plugins>
     </build>
 </project>
+

@@ -3,6 +3,7 @@ package com.fintech.ledger.transaction;
 import com.fintech.ledger.account.Account;
 import com.fintech.ledger.account.AccountRepository;
 import com.fintech.ledger.error.LedgerException;
+import com.fintech.ledger.kafka.LedgerEventProducer; // CHANGE (2026-12-24): Kafka producer
 import io.micrometer.core.instrument.MeterRegistry;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -31,17 +32,20 @@ public class LedgerService {
     private final LedgerTransactionRepository transactions;
     private final LedgerEntryRepository entries;
     private final MeterRegistry metrics;
+    private final LedgerEventProducer events; // CHANGE (2026-12-24): Kafka producer
 
     public LedgerService(
             AccountRepository accounts,
             LedgerTransactionRepository transactions,
             LedgerEntryRepository entries,
-            MeterRegistry metrics) {
+            MeterRegistry metrics,
+            LedgerEventProducer events) {
 
         this.accounts = accounts;
         this.transactions = transactions;
         this.entries = entries;
         this.metrics = metrics;
+        this.events = events;
     }
 
     // ---------------- Accounts ----------------
@@ -403,6 +407,17 @@ public class LedgerService {
                 "type",
                 saved.getType().name()
         ).increment();
+
+        // CHANGE (2026-12-24): publish event to Kafka / MSK after DB save.
+        // deposit, withdraw and transfer all end here, so one hook covers all three.
+        String safeReference = saved.getReference().replaceAll("[\"\\\\\\r\\n]", "_");
+        events.publish(
+                safeReference,
+                "{\"reference\":\"" + safeReference + "\","
+                        + "\"type\":\"" + saved.getType().name() + "\","
+                        + "\"amount\":" + saved.getAmount() + ","
+                        + "\"currency\":\"" + saved.getCurrency() + "\"}"
+        );
 
         return saved;
     }
